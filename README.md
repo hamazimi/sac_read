@@ -77,14 +77,17 @@ Each variant is associated with its surah, verse, and word position. Its transli
 
 ### Reading Assignment and Reference Logic
 
-The conversion script interprets blank cells in taisir_variants.csv as missing or inherited readings, not automatically as agreement with the Cairo 1924 edition. The assignment process prioritizes agreement and inheritance between a reciter and their two transmitters. Cairo is used as the fallback reference when the Taisīr data does not establish a reading.
+cells in "taisir_variants.csv" as missing or inherited readings, not automatically as agreement with the Cairo 1924 edition. The assignment process prioritizes agreement and inheritance between a reciter and their two transmitters. Cairo is used as the fallback reference when the Taisīr data does not establish a reading.
+
 The rules are:
-Explicit reciter reading: If a reciter has an explicit reading, it is assigned to that reciter.
-Reciter reading inherited by transmitters: If the reciter has an explicit reading and both transmitter cells are blank, both transmitters inherit the reciter's reading.
-Transmitter agreement inherited by reciter: If the reciter cell is blank but both transmitters explicitly record the same reading, that shared reading is assigned to the reciter as well.
-Explicit transmitter readings: An explicit transmitter reading is preserved and takes precedence over an inherited reciter reading. Thus, transmitters can retain distinct readings even when their reciter has another reading.
-Cairo reference fallback: When neither an explicit reciter reading nor an agreement between the two transmitters establishes the reciter's reading, the Cairo 1924 reference reading is used as the fallback. A transmitter with a blank cell then inherits the resolved reading of its reciter.
-Reference nodes: At every location where the Taisīr dataset records at least one variant, the corresponding Cairo 1924 reference reading is also represented as a variant node. Explicit Ḥafṣ readings that differ from Cairo are retained as distinct variants rather than being overwritten by the reference.
+
+1. Explicit reciter reading: If a reciter has an explicit reading, it is assigned to that reciter.
+2. Reciter reading inherited by transmitters: If the reciter has an explicit reading and both transmitter cells are blank, both transmitters inherit the reciter's reading.
+3. Transmitter agreement inherited by reciter: If the reciter cell is blank but both transmitters explicitly record the same reading, that shared reading is assigned to the reciter as well.
+4. Explicit transmitter readings: An explicit transmitter reading is preserved and takes precedence over an inherited reciter reading. Thus, transmitters can retain distinct readings even when their reciter has another reading.
+5. Cairo reference fallback: When neither an explicit reciter reading nor an agreement between the two transmitters establishes the reciter's reading, the Cairo 1924 reference reading is used as the fallback. A transmitter with a blank cell then inherits the resolved reading of its reciter.
+6. Reference nodes: At every location where the Taisīr dataset records at least one variant, the corresponding Cairo 1924 reference reading is also represented as a variant node. Explicit Ḥafṣ readings that differ from Cairo are retained as distinct variants rather than being overwritten by the reference.
+
 In short, blank cells are resolved through the reciter–transmitter relationships first; they are not independently interpreted as agreement with Cairo.
 
 Variant identifiers are generated from the combination of the Qurʾānic location and normalized transliteration. This allows the same reading at the same location to retain a consistent identifier across the datasets, while identical transliterations at different locations remain distinct nodes.
